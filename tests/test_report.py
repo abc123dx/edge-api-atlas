@@ -24,7 +24,7 @@ class ReportRenderingTests(unittest.TestCase):
 
     def test_text_contains_summary_and_evidence(self) -> None:
         output = render_text(self.atlas)
-        self.assertIn("1 pass / 1 fail / 1 skip", output)
+        self.assertIn("1 通过 / 1 失败 / 1 跳过", output)
         self.assertIn("crypto.sha256", output)
         self.assertIn("digest differs", output)
 
@@ -32,7 +32,7 @@ class ReportRenderingTests(unittest.TestCase):
         report = atlas(runtime(probes=(probe(detail="left|right"),)))
         output = render_markdown(report)
         self.assertIn("left\\|right", output)
-        self.assertIn("| Status | Probe |", output)
+        self.assertIn("| 状态 | 探针 |", output)
 
     def test_html_is_self_contained_and_escaped(self) -> None:
         report = atlas(runtime(probes=(probe(detail="<script>alert(1)</script>"),)))
@@ -44,8 +44,8 @@ class ReportRenderingTests(unittest.TestCase):
 
     def test_html_groups_probe_categories(self) -> None:
         output = render_html(self.atlas)
-        self.assertIn(">url</h3>", output)
-        self.assertIn(">crypto</h3>", output)
+        self.assertIn(">URL</h3>", output)
+        self.assertIn(">密码学</h3>", output)
 
     def test_delta_renderer_marks_regressions(self) -> None:
         delta = RuntimeDelta(
@@ -59,14 +59,20 @@ class ReportRenderingTests(unittest.TestCase):
             removed=(),
         )
         output = render_deltas((delta,))
-        self.assertIn("[attention]", output)
-        self.assertIn("regressions: old", output)
+        self.assertIn("[需关注]", output)
+        self.assertIn("退化项：old", output)
 
     def test_empty_delta_renderer_is_explicit(self) -> None:
         self.assertEqual(
             render_deltas(()),
-            "No runtime exists in both reports.\n",
+            "两份报告中没有共同的运行时。\n",
         )
+
+    def test_html_uses_simplified_chinese_labels(self) -> None:
+        output = render_html(self.atlas)
+        self.assertIn('<html lang="zh-CN">', output)
+        self.assertIn("可移植性 / 行为 / 证据", output)
+        self.assertIn(">状态</th>", output)
 
 
 if __name__ == "__main__":

@@ -42,7 +42,7 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(len(found), 1)
 
     def test_discovery_rejects_unknown_runtime(self) -> None:
-        with self.assertRaisesRegex(ValueError, "unsupported"):
+        with self.assertRaisesRegex(ValueError, "不支持"):
             discover_runtimes(["browser"])
 
     def test_node_command_runs_probe_directly(self) -> None:
@@ -64,11 +64,11 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(report.name, "node")
 
     def test_decoder_rejects_invalid_json(self) -> None:
-        with self.assertRaisesRegex(RuntimeProbeError, "invalid JSON"):
+        with self.assertRaisesRegex(RuntimeProbeError, "无效 JSON"):
             _decode_report("not json", "node")
 
     def test_decoder_rejects_identity_mismatch(self) -> None:
-        with self.assertRaisesRegex(RuntimeProbeError, "expected runtime"):
+        with self.assertRaisesRegex(RuntimeProbeError, "预期运行时"):
             _decode_report(json.dumps(raw_runtime("bun")), "node")
 
     def test_environment_does_not_forward_secrets(self) -> None:

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "edge-api-atlas"
-version = "0.1.0"
-description = "Behavior-level WinterTC portability probes for JavaScript edge runtimes"
+version = "0.1.1"
+description = "面向 JavaScript 边缘运行时的 WinterTC 行为级可移植性探针"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"

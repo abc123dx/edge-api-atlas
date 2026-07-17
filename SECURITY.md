@@ -1,23 +1,22 @@
-# Security policy
+# 安全策略
 
-## Supported version
+## 支持版本
 
-Security fixes are applied to the latest release.
+安全修复应用于最新发布版本。
 
-## Reporting
+## 报告方式
 
-Use the repository's private vulnerability reporting feature for suspected
-security issues. Do not include live credentials, private runtime output, or
-personal data in a public issue.
+发现疑似安全问题时，请使用仓库的私密漏洞报告功能。不要在公开 Issue 中放入有效凭据、
+私有运行时输出或个人数据。
 
-## Security boundaries
+## 安全边界
 
-The probe suite:
+探针套件：
 
-- executes a bundled, reviewed JavaScript file;
-- makes no network request;
-- passes a minimized environment to child runtimes;
-- does not evaluate downloaded code;
-- writes reports only to explicitly requested paths.
+- 只执行仓库内经过审查的 JavaScript 文件；
+- 不发出网络请求；
+- 只向子运行时传递最小化环境；
+- 不执行下载代码；
+- 只向用户显式指定的路径写入报告。
 
-Running an untrusted runtime binary is outside this project's security model.
+运行不受信任的运行时二进制文件不在本项目安全模型之内。

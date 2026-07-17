@@ -1,20 +1,19 @@
-# Contributing
+# 贡献指南
 
-Contributions should keep the atlas deterministic, local, and evidence-based.
+提交内容应保持图谱的确定性、本地执行特性与证据导向。
 
-## Before changing a probe
+## 修改探针前
 
-1. Identify the observable behavior and the relevant public specification.
-2. Avoid network access, host filesystem assumptions, and runtime-specific
-   branches inside `probe.mjs`.
-3. Give every new behavior a stable, descriptive probe ID.
-4. Add validation or report tests when the schema changes.
-5. Run `./scripts/check.sh`.
+1. 明确要验证的可观察行为与相关公开规范。
+2. 避免网络访问、宿主文件系统假设，以及 `probe.mjs` 中的运行时专用分支。
+3. 为每个新行为分配稳定、描述明确的探针 ID。
+4. schema 变化时补充校验或报告测试。
+5. 运行 `./scripts/check.sh`。
 
-## Compatibility changes
+## 兼容性变更
 
-Probe IDs and status semantics are automation interfaces. Removing or
-reinterpreting one requires a changelog entry and a schema/versioning decision.
+探针 ID 与状态语义是自动化接口。移除或重新解释它们时，必须更新 Changelog，
+并明确 schema/版本策略。
 
-Generated compatibility snapshots should not be committed as universal truth:
-they describe one runtime version at one point in time.
+不要把生成的兼容性快照当作普适事实提交：快照只描述某个运行时在某个时间点的表现。
+请勿提交真实姓名、联系方式、凭据、Token、私有运行时输出或其他个人信息。

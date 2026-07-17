@@ -1,49 +1,58 @@
+<div align="center">
+
 # Edge API Atlas
 
-> A local, behavior-level compatibility atlas for JavaScript edge runtimes.
+**JavaScript 边缘运行时的本地、行为级兼容性图谱。**
 
-Edge API Atlas runs the same network-free Web API probes in Node.js, Deno, and
-Bun, then turns the evidence into stable JSON, readable Markdown, or a
-self-contained HTML dashboard.
+![简体中文](https://img.shields.io/badge/界面-简体中文-EF4444?style=flat-square)
+![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square)
+![WinterTC](https://img.shields.io/badge/WinterTC-Web_API-54D8D0?style=flat-square)
+![无网络请求](https://img.shields.io/badge/网络请求-0-19C37D?style=flat-square)
+![MIT License](https://img.shields.io/badge/license-MIT-2F80ED?style=flat-square)
 
-It answers a more useful question than “does this global exist?”:
-**does the observable behavior needed by portable code actually match?**
+</div>
+
+Edge API Atlas 在 Node.js、Deno 与 Bun 中执行同一套无网络 Web API 探针，并将证据
+输出为稳定 JSON、易读 Markdown 或自包含 HTML 看板。
+
+它回答的不是“这个全局对象是否存在”，而是更实用的问题：
+**可移植代码依赖的可观察行为是否真的一致？**
 
 ```text
-21 behavioral probes · 9 API categories · zero network requests
+21 个行为探针 · 9 类 API · 0 次网络请求
 ```
 
-## Why this exists
+> 当前版本：`v0.1.1`。界面和文档以简体中文为主；命令名、探针 ID、分类值、
+> `pass/fail/skip` 状态值与 JSON schema/key 保持兼容。
 
-Server-side JavaScript is no longer one runtime. Edge functions, local tooling,
-and serverless platforms expose overlapping browser-style APIs, but small
-behavioral differences can still break portable code.
+## 为什么需要它
 
-The [WinterTC Minimum Common Web Platform API][wintertc] defines a shared
-baseline for non-browser JavaScript runtimes. Edge API Atlas is an independent
-engineering tool inspired by that work. It is **not** an official conformance
-suite or certification.
+服务端 JavaScript 已经不再只有一种运行时。边缘函数、本地工具与 Serverless 平台
+都提供重叠的浏览器风格 API，但细微的行为差异仍可能破坏可移植代码。
 
-## What it probes
+[WinterTC Minimum Common Web Platform API][wintertc] 为非浏览器 JavaScript 运行时
+定义了共享基线。Edge API Atlas 受此工作启发，是一个独立工程工具，**不是**官方
+一致性套件或认证。
 
-| Area | Behavior examples |
-| --- | --- |
-| URL | relative URL normalization, repeated search parameters, `URLPattern` |
-| HTTP | header normalization, request cloning, JSON responses, `fetch` presence |
-| Encoding | UTF-8 and Base64 round trips |
-| Crypto | `getRandomValues`, SHA-256 known-answer test |
-| Streams | readable stream lifecycle and transform behavior |
-| Data | structured clone, `FormData`, `Blob` |
-| Control | abort state and abort reasons |
-| Timing | timer completion and monotonic `performance.now()` |
-| Compression | gzip compression/decompression round trip |
+## 探测范围
 
-Optional APIs are reported as `skip`, not silently treated as passes. The
-probe never sends a network request.
+| 分类 | 行为示例 |
+|---|---|
+| URL | 相对 URL 规范化、重复查询参数、`URLPattern` |
+| HTTP | Header 规范化、请求克隆、JSON 响应、`fetch` 存在性 |
+| 编码 | UTF-8 与 Base64 往返 |
+| 密码学 | `getRandomValues`、SHA-256 固定答案测试 |
+| 流 | Readable Stream 生命周期与 Transform 行为 |
+| 数据 | structured clone、`FormData`、`Blob` |
+| 控制流 | Abort 状态与原因 |
+| 计时 | 计时器完成、`performance.now()` 单调性 |
+| 压缩 | gzip 压缩/解压往返 |
 
-## Quick start
+可选 API 缺失时记为 `skip`，不会被误报为通过。探针不会发出网络请求。
 
-Requirements: Python 3.11+ and at least one of Node.js, Deno, or Bun.
+## 快速开始
+
+需要 Python 3.11+，以及 Node.js、Deno 或 Bun 中的至少一个：
 
 ```bash
 python3 -m venv .venv
@@ -54,7 +63,7 @@ edge-api-atlas runtimes
 edge-api-atlas probe --runtime node
 ```
 
-Create all three report formats:
+生成全部三种文件报告：
 
 ```bash
 edge-api-atlas probe \
@@ -64,23 +73,21 @@ edge-api-atlas probe \
   --html reports/atlas.html
 ```
 
-`--runtime all` probes every supported runtime that is installed and reports
-missing runtimes without downloading anything.
+`--runtime all` 会探测所有已安装的受支持运行时，不下载缺失运行时。
 
-## Compare runtime versions
+## 比较运行时版本
 
-The JSON schema is deliberately stable so two snapshots can be compared:
+JSON schema 保持稳定，因此可以比较两个快照：
 
 ```bash
 edge-api-atlas compare before.json after.json
 edge-api-atlas compare before.json after.json --strict
 ```
 
-Strict comparison exits with status `1` when a previous pass regresses or a
-probe disappears. Strict probing does the same when the current run contains
-a failed probe.
+严格比较会在已有通过项退化或探针消失时以状态码 `1` 退出。严格探测会在当前运行
+包含失败项时同样返回 `1`。
 
-## Output model
+## 输出模型
 
 ```json
 {
@@ -97,66 +104,59 @@ a failed probe.
 }
 ```
 
-Each probe includes a stable ID, category, status, duration, and concise
-behavioral evidence. See [`docs/report-schema.md`](docs/report-schema.md).
+每个探针都包含稳定 ID、分类、状态、耗时与简短的中文行为证据。
+详见 [`docs/report-schema.md`](docs/report-schema.md)。
 
-## Architecture
+## 架构
 
 ```mermaid
 flowchart LR
-    CLI["Python CLI"] --> D["Runtime discovery"]
-    D --> N["Node"]
+    CLI["Python CLI"] --> D["运行时发现"]
+    D --> N["Node.js"]
     D --> DE["Deno"]
     D --> B["Bun"]
-    N --> P["Shared ESM probe"]
+    N --> P["共享 ESM 探针"]
     DE --> P
     B --> P
-    P --> V["Schema validation"]
+    P --> V["Schema 校验"]
     V --> J["JSON"]
-    V --> M["Markdown"]
-    V --> H["Self-contained HTML"]
+    V --> M["中文 Markdown"]
+    V --> H["自包含中文 HTML"]
 ```
 
-The Python orchestrator launches each runtime with a minimized environment,
-validates its result, and renders reports. The shared ESM probe avoids
-runtime-specific test implementations that could hide differences.
+Python 编排器使用最小化环境启动每个运行时，校验返回结果并渲染报告。共享 ESM
+探针避免运行时专用测试实现掩盖真实平台差异。
 
-## Safety and privacy
+## 安全与隐私
 
-- No probe performs a network request.
-- The child runtime receives a minimized environment, not the full parent
-  environment.
-- Reports contain runtime names, versions, probe outcomes, and timings only.
-- The suite never reads source files, credentials, browser profiles, or user
-  data.
+- 探针不会发出网络请求。
+- 子运行时只接收最小化环境，不继承完整父进程环境。
+- 报告只包含运行时名称、版本、探针结果与耗时。
+- 套件不读取源文件、凭据、浏览器配置或用户数据。
 
-## Development
+## 开发
 
 ```bash
 ./scripts/check.sh
 ```
 
-The check script compiles the Python package, runs the complete unit suite, and
-executes a real Node.js integration probe when Node is available.
+检查脚本会编译 Python 包、运行完整单元测试，并在 Node.js 可用时执行真实集成探针。
 
-## Scope and limitations
+## 范围与限制
 
-- Presence checks are used only where making a real request would violate the
-  network-free guarantee.
-- Timing values are diagnostic, not a benchmark.
-- Cloudflare `workerd` requires a configuration-driven host process and is not
-  launched directly in v0.1.0.
-- A pass here does not replace a runtime's official standards testing.
-- The project tracks the practical WinterTC portability surface; it does not
-  claim word-for-word coverage of the standard.
+- 只有在真实调用会破坏无网络保证时才使用存在性检查。
+- 耗时仅用于诊断，不代表基准测试。
+- Cloudflare `workerd` 需要配置驱动的宿主进程，`v0.1.1` 不直接启动它。
+- 本项目的通过结果不能替代运行时官方标准测试。
+- 项目跟踪实用的 WinterTC 可移植性表面，不声称逐字覆盖标准。
 
-## Project status
+## 项目状态
 
-`v0.1.0` is an early, reproducible portability snapshot. Probe IDs and the
-top-level JSON schema are stable within the `0.1.x` series.
+`v0.1.1` 是早期但可复现的中文可移植性快照。探针 ID 和顶层 JSON schema 在
+`0.1.x` 系列中保持稳定。
 
-## License
+## 许可证
 
-MIT. See [`LICENSE`](LICENSE).
+MIT，详见 [`LICENSE`](LICENSE)。
 
 [wintertc]: https://min-common-api.proposal.wintertc.org/

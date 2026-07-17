@@ -5,26 +5,39 @@ from html import escape
 
 from .models import AtlasReport, RuntimeDelta
 
-STATUS_GLYPHS = {"pass": "PASS", "fail": "FAIL", "skip": "SKIP"}
+STATUS_GLYPHS = {"pass": "通过 PASS", "fail": "失败 FAIL", "skip": "跳过 SKIP"}
+STATUS_LABELS = {"pass": "通过", "fail": "失败", "skip": "跳过"}
+CATEGORY_LABELS = {
+    "foundation": "基础环境",
+    "url": "URL",
+    "http": "HTTP",
+    "encoding": "编码",
+    "crypto": "密码学",
+    "control": "控制流",
+    "streams": "流",
+    "data": "数据",
+    "timing": "计时",
+    "compression": "压缩",
+}
 
 
 def render_text(atlas: AtlasReport) -> str:
     lines = [
         "Edge API Atlas",
-        f"Generated: {atlas.generated_at}",
+        f"生成时间：{atlas.generated_at}",
         "",
     ]
     for report in atlas.reports:
         summary = report.summary
         lines.append(
             f"{report.name} {report.version}  "
-            f"{summary['pass']} pass / {summary['fail']} fail / "
-            f"{summary['skip']} skip"
+            f"{summary['pass']} 通过 / {summary['fail']} 失败 / "
+            f"{summary['skip']} 跳过"
         )
         lines.append("-" * 78)
         for probe in report.probes:
             lines.append(
-                f"{STATUS_GLYPHS[probe.status]:4}  "
+                f"{STATUS_GLYPHS[probe.status]:9}  "
                 f"{probe.probe_id:<30} {probe.detail}"
             )
         lines.append("")
@@ -33,9 +46,9 @@ def render_text(atlas: AtlasReport) -> str:
 
 def render_markdown(atlas: AtlasReport) -> str:
     lines = [
-        "# Edge API Atlas report",
+        "# Edge API Atlas 中文报告",
         "",
-        f"Generated: `{atlas.generated_at}`",
+        f"生成时间：`{atlas.generated_at}`",
         "",
     ]
     for report in atlas.reports:
@@ -45,25 +58,24 @@ def render_markdown(atlas: AtlasReport) -> str:
                 f"## {report.name} {report.version}",
                 "",
                 (
-                    f"**{summary['pass']} pass · {summary['fail']} fail · "
-                    f"{summary['skip']} skip · {summary['total']} total**"
+                    f"**{summary['pass']} 通过 · {summary['fail']} 失败 · "
+                    f"{summary['skip']} 跳过 · 共 {summary['total']} 项**"
                 ),
                 "",
-                "| Status | Probe | Category | Detail |",
+                "| 状态 | 探针 | 分类 | 说明 |",
                 "| --- | --- | --- | --- |",
             ]
         )
         for probe in report.probes:
             detail = probe.detail.replace("|", "\\|").replace("\n", " ")
             lines.append(
-                f"| {probe.status.upper()} | `{probe.probe_id}` | "
-                f"{probe.category} | {detail} |"
+                f"| {STATUS_LABELS[probe.status]} `{probe.status}` | `{probe.probe_id}` | "
+                f"{CATEGORY_LABELS.get(probe.category, probe.category)} | {detail} |"
             )
         lines.append("")
     lines.extend(
         [
-            "> A portability probe is not a standards certification. "
-            "Interpret failures in the context of the runtime version.",
+            "> 可移植性探针不是标准认证；请结合具体运行时版本理解失败结果。",
             "",
         ]
     )
@@ -76,14 +88,14 @@ def _runtime_card(name: str, version: str, summary: dict[str, int]) -> str:
     return f"""
       <article class="runtime-card">
         <div>
-          <span class="eyebrow">RUNTIME</span>
+          <span class="eyebrow">运行时 RUNTIME</span>
           <h2>{escape(name)} <small>{escape(version)}</small></h2>
         </div>
-        <div class="score" aria-label="{rate} percent passed">{rate}<sup>%</sup></div>
+        <div class="score" aria-label="通过率 {rate}%">{rate}<sup>%</sup></div>
         <div class="counts">
-          <span class="pass">{summary['pass']} pass</span>
-          <span class="fail">{summary['fail']} fail</span>
-          <span class="skip">{summary['skip']} skip</span>
+          <span class="pass">{summary['pass']} 通过</span>
+          <span class="fail">{summary['fail']} 失败</span>
+          <span class="skip">{summary['skip']} 跳过</span>
         </div>
       </article>
     """
@@ -101,7 +113,7 @@ def render_html(atlas: AtlasReport) -> str:
             categories[probe.category].append(
                 f"""
                 <tr>
-                  <td><span class="badge {escape(probe.status)}">{probe.status}</span></td>
+                  <td><span class="badge {escape(probe.status)}">{STATUS_LABELS[probe.status]}</span></td>
                   <td><code>{escape(probe.probe_id)}</code></td>
                   <td>{escape(probe.detail)}</td>
                   <td class="duration">{probe.duration_ms:.2f} ms</td>
@@ -113,10 +125,10 @@ def render_html(atlas: AtlasReport) -> str:
             category_tables.append(
                 f"""
                 <section class="probe-group">
-                  <h3>{escape(category)}</h3>
+                  <h3>{escape(CATEGORY_LABELS.get(category, category))}</h3>
                   <div class="table-wrap">
                     <table>
-                      <thead><tr><th>Status</th><th>Probe</th><th>Evidence</th><th>Time</th></tr></thead>
+                      <thead><tr><th>状态</th><th>探针</th><th>证据</th><th>耗时</th></tr></thead>
                       <tbody>{''.join(rows)}</tbody>
                     </table>
                   </div>
@@ -135,11 +147,11 @@ def render_html(atlas: AtlasReport) -> str:
             """
         )
     return f"""<!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Edge API Atlas report</title>
+  <title>Edge API Atlas 中文报告</title>
   <style>
     :root {{
       color-scheme: dark;
@@ -208,16 +220,15 @@ def render_html(atlas: AtlasReport) -> str:
 <body>
   <main>
     <header>
-      <span class="eyebrow">PORTABILITY / BEHAVIOR / EVIDENCE</span>
+      <span class="eyebrow">可移植性 / 行为 / 证据</span>
       <h1>Edge API Atlas</h1>
-      <p>Behavior-level probes for the common Web APIs that portable JavaScript expects across edge runtimes.</p>
-      <span class="generated">Generated {escape(atlas.generated_at)}</span>
+      <p>面向边缘运行时通用 Web API 的行为级探针，为可移植 JavaScript 提供可复现证据。</p>
+      <span class="generated">生成时间 {escape(atlas.generated_at)}</span>
     </header>
     <section class="cards">{cards}</section>
     {''.join(sections)}
     <footer>
-      This report is a reproducible portability snapshot, not an official standards certification.
-      No network request is made by the probe suite.
+      本报告是可复现的可移植性快照，并非官方标准认证。探针套件不会发出网络请求。
     </footer>
   </main>
 </body>
@@ -227,21 +238,21 @@ def render_html(atlas: AtlasReport) -> str:
 
 def render_deltas(deltas: tuple[RuntimeDelta, ...]) -> str:
     if not deltas:
-        return "No runtime exists in both reports.\n"
-    lines = ["Edge API Atlas comparison", ""]
+        return "两份报告中没有共同的运行时。\n"
+    lines = ["Edge API Atlas 对比结果", ""]
     for delta in deltas:
-        verdict = "clean" if delta.clean else "attention"
+        verdict = "正常" if delta.clean else "需关注"
         lines.append(
             f"{delta.runtime}: {delta.before_version} -> {delta.after_version} [{verdict}]"
         )
         if delta.new_passes:
-            lines.append(f"  new passes: {', '.join(delta.new_passes)}")
+            lines.append(f"  新增通过：{', '.join(delta.new_passes)}")
         if delta.regressions:
-            lines.append(f"  regressions: {', '.join(delta.regressions)}")
+            lines.append(f"  退化项：{', '.join(delta.regressions)}")
         if delta.added:
-            lines.append(f"  added probes: {', '.join(delta.added)}")
+            lines.append(f"  新增探针：{', '.join(delta.added)}")
         if delta.removed:
-            lines.append(f"  removed probes: {', '.join(delta.removed)}")
+            lines.append(f"  移除探针：{', '.join(delta.removed)}")
         if not delta.changed and not delta.added and not delta.removed:
-            lines.append("  no status or probe-set changes")
+            lines.append("  状态与探针集合均无变化")
     return "\n".join(lines) + "\n"

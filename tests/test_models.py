@@ -90,11 +90,11 @@ class RuntimeReportTests(unittest.TestCase):
                 },
             ],
         }
-        with self.assertRaisesRegex(ReportValidationError, "unique"):
+        with self.assertRaisesRegex(ReportValidationError, "唯一"):
             RuntimeReport.from_dict(payload)
 
     def test_empty_probes_are_rejected(self) -> None:
-        with self.assertRaisesRegex(ReportValidationError, "non-empty"):
+        with self.assertRaisesRegex(ReportValidationError, "非空"):
             RuntimeReport.from_dict(
                 {
                     "schemaVersion": "1.0",
@@ -121,11 +121,11 @@ class AtlasTests(unittest.TestCase):
         self.assertEqual(restored, original)
 
     def test_empty_atlas_is_rejected(self) -> None:
-        with self.assertRaisesRegex(ReportValidationError, "at least one"):
+        with self.assertRaisesRegex(ReportValidationError, "至少"):
             AtlasReport.create([])
 
     def test_duplicate_runtime_is_rejected(self) -> None:
-        with self.assertRaisesRegex(ReportValidationError, "unique"):
+        with self.assertRaisesRegex(ReportValidationError, "唯一"):
             AtlasReport.create([runtime(), runtime(version="23")])
 
     def test_compare_detects_regression_and_new_pass(self) -> None:
