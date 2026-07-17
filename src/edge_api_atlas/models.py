@@ -14,7 +14,7 @@ class ReportValidationError(ValueError):
 
 def _required_string(value: Any, field: str) -> str:
     if not isinstance(value, str) or not value.strip():
-        raise ReportValidationError(f"{field} must be a non-empty string")
+        raise ReportValidationError(f"{field} 必须是非空字符串")
     return value
 
 
@@ -29,13 +29,13 @@ class ProbeResult:
     @classmethod
     def from_dict(cls, value: Any) -> ProbeResult:
         if not isinstance(value, dict):
-            raise ReportValidationError("probe result must be an object")
+            raise ReportValidationError("探针结果必须是对象")
         probe_id = _required_string(value.get("id"), "probe.id")
         category = _required_string(value.get("category"), "probe.category")
         status = value.get("status")
         if status not in VALID_STATUSES:
             raise ReportValidationError(
-                f"probe.status must be one of {sorted(VALID_STATUSES)}"
+                f"probe.status 必须是以下值之一：{sorted(VALID_STATUSES)}"
             )
         duration_ms = value.get("durationMs")
         if (
@@ -43,10 +43,10 @@ class ProbeResult:
             or isinstance(duration_ms, bool)
             or duration_ms < 0
         ):
-            raise ReportValidationError("probe.durationMs must be a non-negative number")
+            raise ReportValidationError("probe.durationMs 必须是非负数")
         detail = value.get("detail", "")
         if not isinstance(detail, str):
-            raise ReportValidationError("probe.detail must be a string")
+            raise ReportValidationError("probe.detail 必须是字符串")
         return cls(probe_id, category, status, float(duration_ms), detail)
 
     def to_dict(self) -> dict[str, Any]:
@@ -68,21 +68,21 @@ class RuntimeReport:
     @classmethod
     def from_dict(cls, value: Any) -> RuntimeReport:
         if not isinstance(value, dict):
-            raise ReportValidationError("runtime report must be an object")
+            raise ReportValidationError("运行时报告必须是对象")
         if value.get("schemaVersion") != "1.0":
-            raise ReportValidationError("unsupported runtime report schemaVersion")
+            raise ReportValidationError("不支持此运行时报告 schemaVersion")
         runtime = value.get("runtime")
         if not isinstance(runtime, dict):
-            raise ReportValidationError("runtime must be an object")
+            raise ReportValidationError("runtime 必须是对象")
         name = _required_string(runtime.get("name"), "runtime.name")
         version = _required_string(runtime.get("version"), "runtime.version")
         raw_probes = value.get("probes")
         if not isinstance(raw_probes, list) or not raw_probes:
-            raise ReportValidationError("probes must be a non-empty array")
+            raise ReportValidationError("probes 必须是非空数组")
         probes = tuple(ProbeResult.from_dict(item) for item in raw_probes)
         ids = [probe.probe_id for probe in probes]
         if len(ids) != len(set(ids)):
-            raise ReportValidationError("probe ids must be unique")
+            raise ReportValidationError("探针 ID 必须唯一")
         return cls(name, version, probes)
 
     @property
@@ -115,27 +115,27 @@ class AtlasReport:
     ) -> AtlasReport:
         items = tuple(reports)
         if not items:
-            raise ReportValidationError("an atlas needs at least one runtime report")
+            raise ReportValidationError("Atlas 至少需要一份运行时报告")
         names = [report.name for report in items]
         if len(names) != len(set(names)):
-            raise ReportValidationError("runtime names must be unique")
+            raise ReportValidationError("运行时名称必须唯一")
         timestamp = generated_at or datetime.now(timezone.utc).isoformat()
         return cls(timestamp, items)
 
     @classmethod
     def from_dict(cls, value: Any) -> AtlasReport:
         if not isinstance(value, dict):
-            raise ReportValidationError("atlas report must be an object")
+            raise ReportValidationError("Atlas 报告必须是对象")
         if value.get("schemaVersion") != "1.0":
-            raise ReportValidationError("unsupported atlas schemaVersion")
+            raise ReportValidationError("不支持此 Atlas schemaVersion")
         generated_at = _required_string(value.get("generatedAt"), "generatedAt")
         raw_reports = value.get("reports")
         if not isinstance(raw_reports, list):
-            raise ReportValidationError("reports must be an array")
+            raise ReportValidationError("reports 必须是数组")
         reports = []
         for item in raw_reports:
             if not isinstance(item, dict):
-                raise ReportValidationError("report must be an object")
+                raise ReportValidationError("report 必须是对象")
             runtime_payload = {
                 "schemaVersion": "1.0",
                 "runtime": {

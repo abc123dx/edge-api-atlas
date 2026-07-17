@@ -17,7 +17,7 @@
           "category": "foundation",
           "status": "pass",
           "durationMs": 0.028,
-          "detail": "self reference is stable"
+          "detail": "自引用保持稳定"
         },
         {
           "id": "url.normalization",
@@ -31,133 +31,133 @@
           "category": "url",
           "status": "pass",
           "durationMs": 0.284,
-          "detail": "duplicates and form spaces preserved"
+          "detail": "重复参数与表单空格均正确保留"
         },
         {
           "id": "http.headers",
           "category": "http",
           "status": "pass",
           "durationMs": 27.79,
-          "detail": "case-insensitive append matched"
+          "detail": "不区分大小写的追加行为符合预期"
         },
         {
           "id": "http.request-clone",
           "category": "http",
           "status": "pass",
           "durationMs": 2.333,
-          "detail": "body survived clone"
+          "detail": "请求正文在克隆后保持不变"
         },
         {
           "id": "http.response-json",
           "category": "http",
           "status": "pass",
           "durationMs": 0.296,
-          "detail": "JSON body decoded"
+          "detail": "JSON 正文解码成功"
         },
         {
           "id": "http.fetch-present",
           "category": "http",
           "status": "pass",
           "durationMs": 0.008,
-          "detail": "presence only; no network request made"
+          "detail": "仅检查是否存在；未发出网络请求"
         },
         {
           "id": "encoding.text-roundtrip",
           "category": "encoding",
           "status": "pass",
           "durationMs": 0.015,
-          "detail": "UTF-8 roundtrip matched"
+          "detail": "UTF-8 往返转换符合预期"
         },
         {
           "id": "encoding.base64",
           "category": "encoding",
           "status": "pass",
           "durationMs": 0.031,
-          "detail": "ASCII roundtrip matched"
+          "detail": "ASCII 往返转换符合预期"
         },
         {
           "id": "crypto.random-values",
           "category": "crypto",
           "status": "pass",
           "durationMs": 0.84,
-          "detail": "32 bytes populated"
+          "detail": "已填充 32 字节"
         },
         {
           "id": "crypto.sha256",
           "category": "crypto",
           "status": "pass",
           "durationMs": 0.343,
-          "detail": "known-answer test matched"
+          "detail": "已通过固定答案测试"
         },
         {
           "id": "control.abort-signal",
           "category": "control",
           "status": "pass",
           "durationMs": 0.153,
-          "detail": "reason propagated"
+          "detail": "取消原因已正确传播"
         },
         {
           "id": "streams.readable",
           "category": "streams",
           "status": "pass",
           "durationMs": 0.2,
-          "detail": "enqueue/read/close matched"
+          "detail": "入队、读取与关闭行为符合预期"
         },
         {
           "id": "streams.transform",
           "category": "streams",
           "status": "pass",
           "durationMs": 1.157,
-          "detail": "write/transform/read matched"
+          "detail": "写入、转换与读取行为符合预期"
         },
         {
           "id": "data.structured-clone",
           "category": "data",
           "status": "pass",
           "durationMs": 0.098,
-          "detail": "deep copy semantics matched"
+          "detail": "深拷贝语义符合预期"
         },
         {
           "id": "data.form-data",
           "category": "data",
           "status": "pass",
           "durationMs": 0.096,
-          "detail": "duplicate fields preserved"
+          "detail": "重复字段已正确保留"
         },
         {
           "id": "data.blob",
           "category": "data",
           "status": "pass",
           "durationMs": 0.231,
-          "detail": "10 bytes"
+          "detail": "10 字节"
         },
         {
           "id": "timing.promise-timer",
           "category": "timing",
           "status": "pass",
           "durationMs": 1.703,
-          "detail": "zero-delay timer completed"
+          "detail": "零延迟计时器已完成"
         },
         {
           "id": "timing.performance",
           "category": "timing",
           "status": "pass",
           "durationMs": 0.013,
-          "detail": "monotonic finite readings"
+          "detail": "读数有限且单调递增"
         },
         {
           "id": "compression.gzip-roundtrip",
           "category": "compression",
           "status": "pass",
           "durationMs": 4.797,
-          "detail": "gzip compress/decompress matched"
+          "detail": "gzip 压缩与解压往返符合预期"
         },
         {
           "id": "url.url-pattern",
           "category": "url",
           "status": "skip",
           "durationMs": 0.03,
-          "detail": "URLPattern is not exposed"
+          "detail": "运行时未暴露 URLPattern"
         }
       ]
     }

@@ -1,36 +1,34 @@
-# Report schema
+# 报告 Schema
 
-Edge API Atlas uses a small JSON document designed for diffs and automation.
+Edge API Atlas 使用一个适合 diff 与自动化的小型 JSON 文档。
 
-## Top level
+## 顶层字段
 
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `schemaVersion` | string | Currently `1.0` |
-| `generatedAt` | RFC 3339 string | UTC creation time |
-| `reports` | array | One entry per successfully probed runtime |
+| 字段 | 类型 | 含义 |
+|---|---|---|
+| `schemaVersion` | string | 当前为 `1.0` |
+| `generatedAt` | RFC 3339 string | UTC 创建时间 |
+| `reports` | array | 每个成功探测运行时对应一项 |
 
-## Runtime report
+## 运行时报告
 
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `name` | string | Stable runner key: `node`, `deno`, or `bun` |
-| `version` | string | Runtime-reported version |
-| `summary` | object | Pass, fail, skip, and total counts |
-| `probes` | array | Ordered probe results |
+| 字段 | 类型 | 含义 |
+|---|---|---|
+| `name` | string | 稳定运行器 key：`node`、`deno` 或 `bun` |
+| `version` | string | 运行时报告的版本 |
+| `summary` | object | `pass`、`fail`、`skip` 与 `total` 计数 |
+| `probes` | array | 有序探针结果 |
 
-## Probe result
+## 探针结果
 
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `id` | string | Stable behavior identifier |
-| `category` | string | Related API surface |
-| `status` | string | `pass`, `fail`, or `skip` |
-| `durationMs` | number | Probe-local wall-clock duration |
-| `detail` | string | Short evidence or failure reason |
+| 字段 | 类型 | 含义 |
+|---|---|---|
+| `id` | string | 稳定的行为标识符 |
+| `category` | string | 相关 API 范畴；值保持兼容 |
+| `status` | string | `pass`、`fail` 或 `skip` |
+| `durationMs` | number | 探针局部耗时 |
+| `detail` | string | 简短的中文证据或失败原因 |
 
-Unknown status values, duplicate probe IDs, negative durations, missing
-versions, and unsupported schema versions are rejected.
+未知状态值、重复探针 ID、负耗时、缺失版本与不支持的 schema 版本都会被拒绝。
 
-The report intentionally excludes executable paths, environment variables,
-hostnames, usernames, and filesystem locations.
+报告有意排除可执行文件路径、环境变量、主机名、用户名和文件系统位置。

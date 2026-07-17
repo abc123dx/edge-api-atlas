@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Edge API Atlas report</title>
+  <title>Edge API Atlas 中文报告</title>
   <style>
     :root {
       color-scheme: dark;
@@ -72,22 +72,22 @@
 <body>
   <main>
     <header>
-      <span class="eyebrow">PORTABILITY / BEHAVIOR / EVIDENCE</span>
+      <span class="eyebrow">可移植性 / 行为 / 证据</span>
       <h1>Edge API Atlas</h1>
-      <p>Behavior-level probes for the common Web APIs that portable JavaScript expects across edge runtimes.</p>
-      <span class="generated">Generated 2026-07-17T14:31:57.939287+00:00</span>
+      <p>面向边缘运行时通用 Web API 的行为级探针，为可移植 JavaScript 提供可复现证据。</p>
+      <span class="generated">生成时间 2026-07-17T14:31:57.939287+00:00</span>
     </header>
     <section class="cards">
       <article class="runtime-card">
         <div>
-          <span class="eyebrow">RUNTIME</span>
+          <span class="eyebrow">运行时 RUNTIME</span>
           <h2>node <small>22.22.1</small></h2>
         </div>
-        <div class="score" aria-label="95 percent passed">95<sup>%</sup></div>
+        <div class="score" aria-label="通过率 95%">95<sup>%</sup></div>
         <div class="counts">
-          <span class="pass">20 pass</span>
-          <span class="fail">0 fail</span>
-          <span class="skip">1 skip</span>
+          <span class="pass">20 通过</span>
+          <span class="fail">0 失败</span>
+          <span class="skip">1 跳过</span>
         </div>
       </article>
     </section>
@@ -99,15 +99,15 @@
               </div>
 
                 <section class="probe-group">
-                  <h3>compression</h3>
+                  <h3>压缩</h3>
                   <div class="table-wrap">
                     <table>
-                      <thead><tr><th>Status</th><th>Probe</th><th>Evidence</th><th>Time</th></tr></thead>
+                      <thead><tr><th>状态</th><th>探针</th><th>证据</th><th>耗时</th></tr></thead>
                       <tbody>
                 <tr>
-                  <td><span class="badge pass">pass</span></td>
+                  <td><span class="badge pass">通过</span></td>
                   <td><code>compression.gzip-roundtrip</code></td>
-                  <td>gzip compress/decompress matched</td>
+                  <td>gzip 压缩与解压往返符合预期</td>
                   <td class="duration">4.80 ms</td>
                 </tr>
                 </tbody>
@@ -116,15 +116,15 @@
                 </section>
 
                 <section class="probe-group">
-                  <h3>control</h3>
+                  <h3>控制流</h3>
                   <div class="table-wrap">
                     <table>
-                      <thead><tr><th>Status</th><th>Probe</th><th>Evidence</th><th>Time</th></tr></thead>
+                      <thead><tr><th>状态</th><th>探针</th><th>证据</th><th>耗时</th></tr></thead>
                       <tbody>
                 <tr>
-                  <td><span class="badge pass">pass</span></td>
+                  <td><span class="badge pass">通过</span></td>
                   <td><code>control.abort-signal</code></td>
-                  <td>reason propagated</td>
+                  <td>取消原因已正确传播</td>
                   <td class="duration">0.15 ms</td>
                 </tr>
                 </tbody>
@@ -133,22 +133,22 @@
                 </section>
 
                 <section class="probe-group">
-                  <h3>crypto</h3>
+                  <h3>密码学</h3>
                   <div class="table-wrap">
                     <table>
-                      <thead><tr><th>Status</th><th>Probe</th><th>Evidence</th><th>Time</th></tr></thead>
+                      <thead><tr><th>状态</th><th>探针</th><th>证据</th><th>耗时</th></tr></thead>
                       <tbody>
                 <tr>
-                  <td><span class="badge pass">pass</span></td>
+                  <td><span class="badge pass">通过</span></td>
                   <td><code>crypto.random-values</code></td>
-                  <td>32 bytes populated</td>
+                  <td>已填充 32 字节</td>
                   <td class="duration">0.84 ms</td>
                 </tr>
 
                 <tr>
-                  <td><span class="badge pass">pass</span></td>
+                  <td><span class="badge pass">通过</span></td>
                   <td><code>crypto.sha256</code></td>
-                  <td>known-answer test matched</td>
+                  <td>已通过固定答案测试</td>
                   <td class="duration">0.34 ms</td>
                 </tr>
                 </tbody>
@@ -157,29 +157,29 @@
                 </section>
 
                 <section class="probe-group">
-                  <h3>data</h3>
+                  <h3>数据</h3>
                   <div class="table-wrap">
                     <table>
-                      <thead><tr><th>Status</th><th>Probe</th><th>Evidence</th><th>Time</th></tr></thead>
+                      <thead><tr><th>状态</th><th>探针</th><th>证据</th><th>耗时</th></tr></thead>
                       <tbody>
                 <tr>
-                  <td><span class="badge pass">pass</span></td>
+                  <td><span class="badge pass">通过</span></td>
                   <td><code>data.structured-clone</code></td>
-                  <td>deep copy semantics matched</td>
+                  <td>深拷贝语义符合预期</td>
                   <td class="duration">0.10 ms</td>
                 </tr>
 
                 <tr>
-                  <td><span class="badge pass">pass</span></td>
+                  <td><span class="badge pass">通过</span></td>
                   <td><code>data.form-data</code></td>
-                  <td>duplicate fields preserved</td>
+                  <td>重复字段已正确保留</td>
                   <td class="duration">0.10 ms</td>
                 </tr>
 
                 <tr>
-                  <td><span class="badge pass">pass</span></td>
+                  <td><span class="badge pass">通过</span></td>
                   <td><code>data.blob</code></td>
-                  <td>10 bytes</td>
+                  <td>10 字节</td>
                   <td class="duration">0.23 ms</td>
                 </tr>
                 </tbody>
@@ -188,22 +188,22 @@
                 </section>
 
                 <section class="probe-group">
-                  <h3>encoding</h3>
+                  <h3>编码</h3>
                   <div class="table-wrap">
                     <table>
-                      <thead><tr><th>Status</th><th>Probe</th><th>Evidence</th><th>Time</th></tr></thead>
+                      <thead><tr><th>状态</th><th>探针</th><th>证据</th><th>耗时</th></tr></thead>
                       <tbody>
                 <tr>
-                  <td><span class="badge pass">pass</span></td>
+                  <td><span class="badge pass">通过</span></td>
                   <td><code>encoding.text-roundtrip</code></td>
-                  <td>UTF-8 roundtrip matched</td>
+                  <td>UTF-8 往返转换符合预期</td>
                   <td class="duration">0.01 ms</td>
                 </tr>
 
                 <tr>
-                  <td><span class="badge pass">pass</span></td>
+                  <td><span class="badge pass">通过</span></td>
                   <td><code>encoding.base64</code></td>
-                  <td>ASCII roundtrip matched</td>
+                  <td>ASCII 往返转换符合预期</td>
                   <td class="duration">0.03 ms</td>
                 </tr>
                 </tbody>
@@ -212,15 +212,15 @@
                 </section>
 
                 <section class="probe-group">
-                  <h3>foundation</h3>
+                  <h3>基础环境</h3>
                   <div class="table-wrap">
                     <table>
-                      <thead><tr><th>Status</th><th>Probe</th><th>Evidence</th><th>Time</th></tr></thead>
+                      <thead><tr><th>状态</th><th>探针</th><th>证据</th><th>耗时</th></tr></thead>
                       <tbody>
                 <tr>
-                  <td><span class="badge pass">pass</span></td>
+                  <td><span class="badge pass">通过</span></td>
                   <td><code>global.globalThis</code></td>
-                  <td>self reference is stable</td>
+                  <td>自引用保持稳定</td>
                   <td class="duration">0.03 ms</td>
                 </tr>
                 </tbody>
@@ -229,36 +229,36 @@
                 </section>
 
                 <section class="probe-group">
-                  <h3>http</h3>
+                  <h3>HTTP</h3>
                   <div class="table-wrap">
                     <table>
-                      <thead><tr><th>Status</th><th>Probe</th><th>Evidence</th><th>Time</th></tr></thead>
+                      <thead><tr><th>状态</th><th>探针</th><th>证据</th><th>耗时</th></tr></thead>
                       <tbody>
                 <tr>
-                  <td><span class="badge pass">pass</span></td>
+                  <td><span class="badge pass">通过</span></td>
                   <td><code>http.headers</code></td>
-                  <td>case-insensitive append matched</td>
+                  <td>不区分大小写的追加行为符合预期</td>
                   <td class="duration">27.79 ms</td>
                 </tr>
 
                 <tr>
-                  <td><span class="badge pass">pass</span></td>
+                  <td><span class="badge pass">通过</span></td>
                   <td><code>http.request-clone</code></td>
-                  <td>body survived clone</td>
+                  <td>请求正文在克隆后保持不变</td>
                   <td class="duration">2.33 ms</td>
                 </tr>
 
                 <tr>
-                  <td><span class="badge pass">pass</span></td>
+                  <td><span class="badge pass">通过</span></td>
                   <td><code>http.response-json</code></td>
-                  <td>JSON body decoded</td>
+                  <td>JSON 正文解码成功</td>
                   <td class="duration">0.30 ms</td>
                 </tr>
 
                 <tr>
-                  <td><span class="badge pass">pass</span></td>
+                  <td><span class="badge pass">通过</span></td>
                   <td><code>http.fetch-present</code></td>
-                  <td>presence only; no network request made</td>
+                  <td>仅检查是否存在；未发出网络请求</td>
                   <td class="duration">0.01 ms</td>
                 </tr>
                 </tbody>
@@ -267,22 +267,22 @@
                 </section>
 
                 <section class="probe-group">
-                  <h3>streams</h3>
+                  <h3>流</h3>
                   <div class="table-wrap">
                     <table>
-                      <thead><tr><th>Status</th><th>Probe</th><th>Evidence</th><th>Time</th></tr></thead>
+                      <thead><tr><th>状态</th><th>探针</th><th>证据</th><th>耗时</th></tr></thead>
                       <tbody>
                 <tr>
-                  <td><span class="badge pass">pass</span></td>
+                  <td><span class="badge pass">通过</span></td>
                   <td><code>streams.readable</code></td>
-                  <td>enqueue/read/close matched</td>
+                  <td>入队、读取与关闭行为符合预期</td>
                   <td class="duration">0.20 ms</td>
                 </tr>
 
                 <tr>
-                  <td><span class="badge pass">pass</span></td>
+                  <td><span class="badge pass">通过</span></td>
                   <td><code>streams.transform</code></td>
-                  <td>write/transform/read matched</td>
+                  <td>写入、转换与读取行为符合预期</td>
                   <td class="duration">1.16 ms</td>
                 </tr>
                 </tbody>
@@ -291,22 +291,22 @@
                 </section>
 
                 <section class="probe-group">
-                  <h3>timing</h3>
+                  <h3>计时</h3>
                   <div class="table-wrap">
                     <table>
-                      <thead><tr><th>Status</th><th>Probe</th><th>Evidence</th><th>Time</th></tr></thead>
+                      <thead><tr><th>状态</th><th>探针</th><th>证据</th><th>耗时</th></tr></thead>
                       <tbody>
                 <tr>
-                  <td><span class="badge pass">pass</span></td>
+                  <td><span class="badge pass">通过</span></td>
                   <td><code>timing.promise-timer</code></td>
-                  <td>zero-delay timer completed</td>
+                  <td>零延迟计时器已完成</td>
                   <td class="duration">1.70 ms</td>
                 </tr>
 
                 <tr>
-                  <td><span class="badge pass">pass</span></td>
+                  <td><span class="badge pass">通过</span></td>
                   <td><code>timing.performance</code></td>
-                  <td>monotonic finite readings</td>
+                  <td>读数有限且单调递增</td>
                   <td class="duration">0.01 ms</td>
                 </tr>
                 </tbody>
@@ -315,29 +315,29 @@
                 </section>
 
                 <section class="probe-group">
-                  <h3>url</h3>
+                  <h3>URL</h3>
                   <div class="table-wrap">
                     <table>
-                      <thead><tr><th>Status</th><th>Probe</th><th>Evidence</th><th>Time</th></tr></thead>
+                      <thead><tr><th>状态</th><th>探针</th><th>证据</th><th>耗时</th></tr></thead>
                       <tbody>
                 <tr>
-                  <td><span class="badge pass">pass</span></td>
+                  <td><span class="badge pass">通过</span></td>
                   <td><code>url.normalization</code></td>
                   <td>https://example.test/a/c?x=1</td>
                   <td class="duration">0.07 ms</td>
                 </tr>
 
                 <tr>
-                  <td><span class="badge pass">pass</span></td>
+                  <td><span class="badge pass">通过</span></td>
                   <td><code>url.search-params</code></td>
-                  <td>duplicates and form spaces preserved</td>
+                  <td>重复参数与表单空格均正确保留</td>
                   <td class="duration">0.28 ms</td>
                 </tr>
 
                 <tr>
-                  <td><span class="badge skip">skip</span></td>
+                  <td><span class="badge skip">跳过</span></td>
                   <td><code>url.url-pattern</code></td>
-                  <td>URLPattern is not exposed</td>
+                  <td>运行时未暴露 URLPattern</td>
                   <td class="duration">0.03 ms</td>
                 </tr>
                 </tbody>
@@ -348,8 +348,7 @@
             </section>
 
     <footer>
-      This report is a reproducible portability snapshot, not an official standards certification.
-      No network request is made by the probe suite.
+      本报告是可复现的可移植性快照，并非官方标准认证。探针套件不会发出网络请求。
     </footer>
   </main>
 </body>

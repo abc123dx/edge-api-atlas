@@ -1,37 +1,34 @@
-# Design notes
+# 设计说明
 
-## One probe implementation
+## 单一探针实现
 
-Every supported runtime executes the same `probe.mjs`. Maintaining separate
-runtime-specific test suites would make it too easy for adapter differences to
-be mistaken for platform differences.
+所有受支持运行时都执行同一个 `probe.mjs`。如果为每个运行时维护不同测试套件，
+适配层差异很容易被误认为平台差异。
 
-## Behavioral evidence
+## 行为证据
 
-A global being defined is not always enough. The probe suite prefers small,
-network-free known-answer tests:
+全局对象存在并不代表行为可用。本套件优先采用小型、无网络的固定答案测试：
 
-- SHA-256 is checked against a fixed digest.
-- streams are written, read, transformed, and closed;
-- clones are mutated to verify identity separation;
-- repeated headers and form entries are checked for preservation.
+- SHA-256 与固定摘要对比；
+- Stream 经过写入、读取、转换与关闭；
+- 修改克隆对象，验证引用已经分离；
+- 检查重复 Header 与表单条目是否保留。
 
-`fetch` is the deliberate exception: executing it would require a network or
-host-specific server. v0.1.0 checks callability and labels that limitation in
-the result.
+`fetch` 是有意保留的例外：真实调用需要网络或宿主专用服务器。`v0.1.1` 只检查
+它是否可调用，并在结果中明确说明限制。
 
-## Failure isolation
+## 失败隔离
 
-Each behavior is wrapped independently. A missing optional constructor yields
-`skip`; an unexpected result yields `fail`; and later probes continue.
+每个行为独立封装。可选构造器缺失时返回 `skip`，结果异常时返回 `fail`，后续探针
+仍会继续执行。
 
-The Python process treats runtime launch failures separately from Web API
-failures. If one selected runtime cannot start, successful runtime reports can
-still be rendered.
+Python 进程将运行时启动失败与 Web API 行为失败分开处理。即使某个已选运行时无法
+启动，其他成功运行时的报告仍可正常渲染。
 
-## Reproducibility
+## 可复现性
 
-- probe IDs are stable;
-- JSON has an explicit schema version;
-- comparison is status-based rather than timing-based;
-- no external endpoint or live compatibility database is consulted.
+- 探针 ID 保持稳定；
+- JSON 显式携带 schema 版本；
+- 快照比较基于状态，而非耗时；
+- 不查询外部端点或在线兼容性数据库；
+- 中文化只调整可见说明，不改变命令、ID、状态值或 JSON key。

@@ -22,8 +22,8 @@ class CliTests(unittest.TestCase):
             with redirect_stdout(output):
                 status = main(["runtimes"])
         self.assertEqual(status, 0)
-        self.assertIn("node  available", output.getvalue())
-        self.assertIn("deno  not installed", output.getvalue())
+        self.assertIn("node  可用", output.getvalue())
+        self.assertIn("deno  未安装", output.getvalue())
 
     def test_probe_writes_all_formats(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -56,7 +56,7 @@ class CliTests(unittest.TestCase):
                 "1.0",
             )
             self.assertIn("<!doctype html>", (root / "atlas.html").read_text())
-            self.assertIn("# Edge API Atlas report", (root / "atlas.md").read_text())
+            self.assertIn("# Edge API Atlas 中文报告", (root / "atlas.md").read_text())
 
     def test_probe_strict_fails_on_failed_behavior(self) -> None:
         with (
@@ -78,7 +78,7 @@ class CliTests(unittest.TestCase):
         with redirect_stderr(error):
             status = main(["probe", "--timeout", "0"])
         self.assertEqual(status, 2)
-        self.assertIn("greater than zero", error.getvalue())
+        self.assertIn("必须大于 0", error.getvalue())
 
     def test_probe_reports_no_installed_runtime(self) -> None:
         with (
@@ -100,7 +100,7 @@ class CliTests(unittest.TestCase):
                     ["compare", str(before_path), str(after_path), "--strict"]
                 )
         self.assertEqual(status, 1)
-        self.assertIn("regressions", output.getvalue())
+        self.assertIn("退化项", output.getvalue())
 
     def test_compare_invalid_file_returns_usage_error(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -110,7 +110,22 @@ class CliTests(unittest.TestCase):
             with redirect_stderr(error):
                 status = main(["compare", str(invalid), str(invalid)])
         self.assertEqual(status, 2)
-        self.assertIn("could not load report", error.getvalue())
+        self.assertIn("无法加载报告", error.getvalue())
+
+    def test_help_is_chinese_first(self) -> None:
+        output = StringIO()
+        with self.assertRaises(SystemExit) as exit_info, redirect_stdout(output):
+            main(["probe", "--help"])
+        self.assertEqual(exit_info.exception.code, 0)
+        self.assertIn("执行无网络行为探针", output.getvalue())
+        self.assertIn("每个运行时的超时秒数", output.getvalue())
+
+    def test_unknown_argument_error_is_chinese(self) -> None:
+        error = StringIO()
+        with self.assertRaises(SystemExit) as exit_info, redirect_stderr(error):
+            main(["runtimes", "--unknown-option"])
+        self.assertEqual(exit_info.exception.code, 2)
+        self.assertIn("无法识别的参数", error.getvalue())
 
 
 if __name__ == "__main__":

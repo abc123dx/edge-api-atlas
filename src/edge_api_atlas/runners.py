@@ -35,7 +35,7 @@ def discover_runtimes(requested: Iterable[str]) -> tuple[RuntimeSpec, ...]:
         names = list(SUPPORTED_RUNTIMES)
     unknown = sorted(set(names) - set(SUPPORTED_RUNTIMES))
     if unknown:
-        raise ValueError(f"unsupported runtime(s): {', '.join(unknown)}")
+        raise ValueError(f"不支持的运行时：{', '.join(unknown)}")
     found: list[RuntimeSpec] = []
     seen: set[str] = set()
     for name in names:
@@ -61,16 +61,16 @@ def _decode_report(stdout: str, expected_runtime: str) -> RuntimeReport:
     try:
         payload = json.loads(stdout)
     except json.JSONDecodeError as exc:
-        raise RuntimeProbeError(f"{expected_runtime} returned invalid JSON") from exc
+        raise RuntimeProbeError(f"{expected_runtime} 返回了无效 JSON") from exc
     try:
         report = RuntimeReport.from_dict(payload)
     except ReportValidationError as exc:
         raise RuntimeProbeError(
-            f"{expected_runtime} returned an invalid report: {exc}"
+            f"{expected_runtime} 返回了无效报告：{exc}"
         ) from exc
     if report.name != expected_runtime:
         raise RuntimeProbeError(
-            f"expected runtime {expected_runtime!r}, got {report.name!r}"
+            f"预期运行时为 {expected_runtime!r}，实际为 {report.name!r}"
         )
     return report
 
@@ -89,13 +89,13 @@ def run_runtime(spec: RuntimeSpec, *, timeout_seconds: float = 15.0) -> RuntimeR
             )
         except subprocess.TimeoutExpired as exc:
             raise RuntimeProbeError(
-                f"{spec.name} probe timed out after {timeout_seconds:g}s"
+                f"{spec.name} 探针在 {timeout_seconds:g} 秒后超时"
             ) from exc
         except OSError as exc:
-            raise RuntimeProbeError(f"could not start {spec.name}: {exc}") from exc
+            raise RuntimeProbeError(f"无法启动 {spec.name}：{exc}") from exc
     if completed.returncode != 0:
-        detail = completed.stderr.strip() or "no stderr"
+        detail = completed.stderr.strip() or "无标准错误输出"
         raise RuntimeProbeError(
-            f"{spec.name} exited with {completed.returncode}: {detail}"
+            f"{spec.name} 以状态码 {completed.returncode} 退出：{detail}"
         )
     return _decode_report(completed.stdout, spec.name)
