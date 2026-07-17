@@ -1,0 +1,165 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-07-17T14:31:57.939287+00:00",
+  "reports": [
+    {
+      "name": "node",
+      "version": "22.22.1",
+      "summary": {
+        "pass": 20,
+        "fail": 0,
+        "skip": 1,
+        "total": 21
+      },
+      "probes": [
+        {
+          "id": "global.globalThis",
+          "category": "foundation",
+          "status": "pass",
+          "durationMs": 0.028,
+          "detail": "self reference is stable"
+        },
+        {
+          "id": "url.normalization",
+          "category": "url",
+          "status": "pass",
+          "durationMs": 0.075,
+          "detail": "https://example.test/a/c?x=1"
+        },
+        {
+          "id": "url.search-params",
+          "category": "url",
+          "status": "pass",
+          "durationMs": 0.284,
+          "detail": "duplicates and form spaces preserved"
+        },
+        {
+          "id": "http.headers",
+          "category": "http",
+          "status": "pass",
+          "durationMs": 27.79,
+          "detail": "case-insensitive append matched"
+        },
+        {
+          "id": "http.request-clone",
+          "category": "http",
+          "status": "pass",
+          "durationMs": 2.333,
+          "detail": "body survived clone"
+        },
+        {
+          "id": "http.response-json",
+          "category": "http",
+          "status": "pass",
+          "durationMs": 0.296,
+          "detail": "JSON body decoded"
+        },
+        {
+          "id": "http.fetch-present",
+          "category": "http",
+          "status": "pass",
+          "durationMs": 0.008,
+          "detail": "presence only; no network request made"
+        },
+        {
+          "id": "encoding.text-roundtrip",
+          "category": "encoding",
+          "status": "pass",
+          "durationMs": 0.015,
+          "detail": "UTF-8 roundtrip matched"
+        },
+        {
+          "id": "encoding.base64",
+          "category": "encoding",
+          "status": "pass",
+          "durationMs": 0.031,
+          "detail": "ASCII roundtrip matched"
+        },
+        {
+          "id": "crypto.random-values",
+          "category": "crypto",
+          "status": "pass",
+          "durationMs": 0.84,
+          "detail": "32 bytes populated"
+        },
+        {
+          "id": "crypto.sha256",
+          "category": "crypto",
+          "status": "pass",
+          "durationMs": 0.343,
+          "detail": "known-answer test matched"
+        },
+        {
+          "id": "control.abort-signal",
+          "category": "control",
+          "status": "pass",
+          "durationMs": 0.153,
+          "detail": "reason propagated"
+        },
+        {
+          "id": "streams.readable",
+          "category": "streams",
+          "status": "pass",
+          "durationMs": 0.2,
+          "detail": "enqueue/read/close matched"
+        },
+        {
+          "id": "streams.transform",
+          "category": "streams",
+          "status": "pass",
+          "durationMs": 1.157,
+          "detail": "write/transform/read matched"
+        },
+        {
+          "id": "data.structured-clone",
+          "category": "data",
+          "status": "pass",
+          "durationMs": 0.098,
+          "detail": "deep copy semantics matched"
+        },
+        {
+          "id": "data.form-data",
+          "category": "data",
+          "status": "pass",
+          "durationMs": 0.096,
+          "detail": "duplicate fields preserved"
+        },
+        {
+          "id": "data.blob",
+          "category": "data",
+          "status": "pass",
+          "durationMs": 0.231,
+          "detail": "10 bytes"
+        },
+        {
+          "id": "timing.promise-timer",
+          "category": "timing",
+          "status": "pass",
+          "durationMs": 1.703,
+          "detail": "zero-delay timer completed"
+        },
+        {
+          "id": "timing.performance",
+          "category": "timing",
+          "status": "pass",
+          "durationMs": 0.013,
+          "detail": "monotonic finite readings"
+        },
+        {
+          "id": "compression.gzip-roundtrip",
+          "category": "compression",
+          "status": "pass",
+          "durationMs": 4.797,
+          "detail": "gzip compress/decompress matched"
+        },
+        {
+          "id": "url.url-pattern",
+          "category": "url",
+          "status": "skip",
+          "durationMs": 0.03,
+          "detail": "URLPattern is not exposed"
+        }
+      ]
+    }
+  ]
+}
